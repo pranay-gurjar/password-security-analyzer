@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Password Security Analyzer</title>
+  </head>
+  <body class="bg-[#F1F5F9] text-slate-800 font-sans">
+    <header class="fixed top-4 left-1/2 -translate-x-1/2 z-50 backdrop-blur-md bg-white/70 border border-white/20 px-8 py-3 rounded-full shadow-lg flex items-center gap-3">
+      <img src="/logo.png" alt="Logo" class="w-6 h-6 invert" />
+      <h1 class="text-lg font-bold tracking-tight text-slate-900">
+        PASSWORD SECURITY<span class="text-indigo-600"> ANALYZER</span>
+      </h1>
+    </header>
+
+    <div id="app" class="min-h-screen flex items-center justify-center p-6 pt-24">
+      <div class="bg-white p-8 rounded-xl shadow-sm w-full max-w-xl border border-slate-200">
+        <div class="relative mb-8">
+          <input
+            id="password-input"
+            type="password"
+            class="w-full bg-slate-50 border border-slate-200 rounded-lg px-4 py-4 pr-24 font-mono text-lg text-slate-700 outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
+            placeholder="Enter password..."
+          />
+          <div class="absolute right-4 top-1/2 -translate-y-1/2 flex items-center gap-2">
+            <button id="copy-password" class="text-xs text-slate-400 hover:text-slate-600">Copy</button>
+            <button id="toggle-password" class="text-xs text-slate-400 hover:text-slate-600">Show</button>
+          </div>
+        </div>
+
+        <div id="strength-meter" class="flex gap-2 mb-8">
+          <div class="h-2 flex-1 rounded-full bg-slate-100 transition-all"></div>
+          <div class="h-2 flex-1 rounded-full bg-slate-100 transition-all"></div>
+          <div class="h-2 flex-1 rounded-full bg-slate-100 transition-all"></div>
+          <div class="h-2 flex-1 rounded-full bg-slate-100 transition-all"></div>
+          <div class="h-2 flex-1 rounded-full bg-slate-100 transition-all"></div>
+        </div>
+
+        <div class="mb-8">
+          <div class="bg-slate-50 p-6 rounded-lg flex items-center justify-between">
+             <div>
+                <p class="text-xs font-bold text-slate-500 uppercase tracking-widest mb-1">Strength</p>
+                <p id="strength-label" class="font-bold text-xl text-slate-700">-</p>
+             </div>
+             <div id="password-score-circle" class="w-16 h-16 rounded-full border-4 border-slate-200 flex items-center justify-center font-bold text-lg text-slate-700">
+               -
+             </div>
+          </div>
+        </div>
+
+        <div id="suggestions-box" class="bg-amber-50 p-6 rounded-lg mb-8 border border-amber-100 hidden">
+          <p class="text-sm font-bold text-amber-800 mb-3">Analysis Alerts</p>
+          <ul id="suggestions-list" class="text-sm text-amber-900 space-y-2 list-disc list-inside">
+          </ul>
+        </div>
+
+        <button
+          id="generate-password"
+          class="w-full py-4 bg-indigo-600 text-white font-bold rounded-lg hover:bg-indigo-700 transition active:transform active:scale-[0.98]"
+        >
+          Generate Secure Password
+        </button>
+      </div>
+    </div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
+
